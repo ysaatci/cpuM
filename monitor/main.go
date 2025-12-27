@@ -5,6 +5,8 @@ import (
 	"time"
 
 	"github.com/shirou/gopsutil/v3/cpu"
+	"github.com/ysaatci/cpuM/internal/analyzer"
+	"github.com/ysaatci/cpuM/internal/collector"
 )
 
 
@@ -24,15 +26,9 @@ func main() {
 		}
 		fmt.Printf("==========")
 
-		detectSpikes(usages)
+		analyzer.DetectSpikes(usages)
+
+		collector.TopCPUProcesses(5)
 	}
 }
 
-const threshold = 85.0
-func detectSpikes(usages []float64)  {
-	for core, u := range usages {
-		if u >= threshold {
-			fmt.Printf("CPU spike on core %d: %.1f%%\n", core, u)
-		}
-	}
-}
