@@ -23,5 +23,16 @@ func main() {
 			fmt.Printf("Core %d: %.1f%%\n", i, u)
 		}
 		fmt.Printf("==========")
+
+		detectSpikes(usages)
+	}
+}
+
+const threshold = 85.0
+func detectSpikes(usages []float64)  {
+	for core, u := range usages {
+		if u >= threshold {
+			fmt.Printf("CPU spike on core %d: %.1f%%\n", core, u)
+		}
 	}
 }
